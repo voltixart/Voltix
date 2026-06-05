@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voltix Art - Digital Art Collective</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Rajdhani', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        neon: {
+                            blue: '#00f3ff',
+                            pink: '#ff00ff',
+                            purple: '#bc13fe',
+                            green: '#0aff00',
+                        },
+                        dark: {
+                            bg: '#050507',
+                            card: '#0b0b0b',
+                            border: '#1a1a1a',
+                        }
+                    },
+                    boxShadow: {
+                        'neon-blue': '0 0 5px #00f3ff, 0 0 20px rgba(0, 243, 255, 0.5)',
+                        'neon-pink': '0 0 5px #ff00ff, 0 0 20px rgba(255, 0, 255, 0.5)',
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <style>
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            background: #050507;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        ::selection {
+            background: #ff00ff;
+            color: #fff;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0b0b0b;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .neon-border {
+            box-shadow: 0 0 5px #00f3ff, 0 0 10px #00f3ff;
+        }
+
+        /* Utility for hiding sections */
+        .hidden-section {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-[#050507]/80 backdrop-blur-xl border-b border-white/10 shadow-glass">
+        <div class="max-w-7xl mx-auto flex items-center justify-between p-5">
+            <div class="flex items-center gap-4 group cursor-pointer" onclick="navigateTo('home')">
+                <div
+                    class="w-12 h-12 rounded-xl flex items-center justify-center shadow-neon-blue bg-black/50 border border-neon-blue/30 transform group-hover:scale-110 transition-all duration-300">
+                    <!-- Placeholder Logo -->
+                    <div class="text-neon-blue font-bold text-xl">V</div>
+                </div>
+                <div>
+                    <h1
+                        class="text-3xl font-display font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-pink drop-shadow-lg">
+                        VOLTIX</h1>
+                    <p class="text-xs text-neon-blue/80 tracking-[0.2em] uppercase">Digital Art Collective</p>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex gap-8 items-center bg-black/20 px-8 py-3 rounded-full border border-white/5 backdrop-blur-md"
+                id="desktop-nav">
+                <!-- Nav Links injected by JS -->
+            </nav>
+
+            <div class="hidden md:block">
+                <a href="mailto:Voltixart@gmail.com"
+                    class="relative inline-flex items-center gap-2 px-6 py-2 rounded-lg bg-black border border-neon-blue/50 text-neon-blue hover:bg-neon-blue hover:text-black transition-all duration-300 shadow-neon-blue group overflow-hidden">
+                    <span class="relative z-10 font-bold tracking-wider">CONTACT</span>
+                    <div
+                        class="absolute inset-0 bg-neon-blue/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300">
+                    </div>
+                </a>
+            </div>
+
+            <div class="md:hidden relative">
+                <button onclick="toggleMobileMenu()" class="p-2 rounded-md bg-[#111] hover:bg-[#1a1a1a]">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 6h18M3 12h18M3 18h18" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
+                    </svg>
+                </button>
+                <div id="mobile-menu"
+                    class="hidden absolute right-0 mt-2 w-44 bg-[#0b0b0b] rounded-lg shadow-lg p-3 flex flex-col gap-2 border border-white/10 z-50">
+                    <!-- Mobile Links injected by JS -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto p-6 flex-grow w-full">
+
+        <!-- HOME SECTION -->
+        <section id="home" class="page-section">
+            <div class="relative py-20 overflow-hidden">
+                <div
+                    class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-neon-blue/10 rounded-full blur-[120px] pointer-events-none">
+                </div>
+                <div
+                    class="absolute bottom-0 right-0 w-[600px] h-[400px] bg-neon-pink/10 rounded-full blur-[100px] pointer-events-none">
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+                    <div class="space-y-8">
+                        <div>
+                            <h2 class="text-6xl md:text-7xl font-display font-black leading-tight">
+                                FUTURE <br />
+                                <span
+                                    class="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-pink animate-pulse-slow">VISUALS</span>
+                            </h2>
+                            <p class="mt-6 text-gray-400 text-lg max-w-xl border-l-2 border-neon-blue/50 pl-6">
+                                Crafting immersive digital experiences. We blend high-fidelity 3D renders, neon-soaked
+                                aesthetics, and motion design to tell your story.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="navigateTo('portfolio')"
+                                class="px-8 py-4 rounded-none bg-white text-black font-bold tracking-widest hover:bg-neon-blue hover:shadow-neon-blue transition-all duration-300 skew-x-[-10deg]">
+                                <span class="skew-x-[10deg] inline-block">EXPLORE WORKS</span>
+                            </button>
+                            <button onclick="navigateTo('contact')"
+                                class="px-8 py-4 rounded-none border border-white/20 hover:border-neon-pink hover:text-neon-pink hover:shadow-neon-pink transition-all duration-300 skew-x-[-10deg] bg-black/50 backdrop-blur-sm">
+                                <span class="skew-x-[10deg] inline-block">GET IN TOUCH</span>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-6 text-sm text-gray-500 font-mono">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 bg-neon-green rounded-full animate-pulse"></span>
+                                AVAILABLE FOR COMMISSIONS
+                            </div>
+                            <div class="h-4 w-px bg-gray-800"></div>
+                            <div>WORLDWIDE SERVICE</div>
+                        </div>
+
+                        <div class="pt-8">
+                            <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4">Quick Access</h4>
+                            <div class="flex flex-wrap gap-3" id="quick-access-categories">
+                                <!-- Categories injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Slider -->
+                    <div class="relative group perspective-1000">
+                        <div
+                            class="absolute -inset-1 bg-gradient-to-r from-neon-blue to-neon-pink rounded-2xl blur opacity-30 group-hover:opacity-70 transition duration-1000 group-hover:duration-200">
+                        </div>
+                        <div class="relative rounded-2xl overflow-hidden bg-black border border-white/10 shadow-2xl transform transition-transform duration-500 hover:rotate-y-2 hover:rotate-x-2 h-[500px]"
+                            id="hero-slider">
+                            <!-- Slider Content injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO SECTION -->
+        <section id="portfolio" class="page-section hidden-section">
+            <div class="py-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <h2 class="text-4xl font-display font-bold text-white mb-2">SELECTED <span
+                                class="text-neon-blue">WORKS</span></h2>
+                        <p class="text-gray-400 max-w-md">A curated selection of recent projects. Click any item to view
+                            details.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                        <!-- Filters injected by JS -->
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                    <!-- Portfolio items injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING SECTION -->
+        <section id="pricing" class="page-section hidden-section">
+            <div class="mt-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-display font-bold mb-4">PRICING <span class="text-neon-pink">&
+                            PACKAGES</span></h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Transparent pricing for every stage of your journey.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="pricing-grid">
+                    <!-- Pricing plans injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="page-section hidden-section">
+            <div class="mt-12 max-w-4xl mx-auto">
+                <div class="relative p-8 rounded-2xl bg-dark-card border border-white/5 overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-64 h-64 bg-neon-blue/10 rounded-full blur-[80px] pointer-events-none">
+                    </div>
+                    <h1 class="text-5xl font-display font-bold mb-8">ABOUT <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-pink">VOLTIX</span>
+                    </h1>
+                    <div class="prose prose-invert prose-lg max-w-none text-gray-300 space-y-4">
+                        <p class="text-xl leading-relaxed">
+                            Voltix Art is a digital playground where creativity, technology, and imagination collide.
+                            Built with passion and innovation, Voltix Art showcases a unique blend of 3D visuals, 2D
+                            illustrations, concept designs, and experimental digital art.
+                        </p>
+                        <p>
+                            At Voltix Art, every piece tells a story. Whether it’s electrifying 3D sculptures,
+                            neon-soaked renders, or hand-crafted 2D art, the goal is simple: to push visual boundaries
+                            and create artwork that feels alive.
+                        </p>
+                        <div class="my-8 p-6 bg-black/30 rounded-xl border-l-4 border-neon-blue">
+                            <p class="text-2xl font-display italic text-white m-0">"Welcome to a world where art meets
+                                voltage."</p>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-8 mt-12">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white mb-4 flex items-center gap-2">
+                                    <span class="text-neon-pink">01.</span> BRANDING
+                                </h3>
+                                <p class="text-gray-400 text-base">Our visual language mixes neon gradients, rich
+                                    texture, and cinematic composition.</p>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white mb-4 flex items-center gap-2">
+                                    <span class="text-neon-blue">02.</span> COLLABORATION
+                                </h3>
+                                <p class="text-gray-400 text-base">Available for freelance and studio partnerships.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="page-section hidden-section">
+            <div class="mt-12 max-w-3xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-display font-bold mb-4">GET IN <span class="text-neon-blue">TOUCH</span>
+                    </h2>
+                    <p class="text-gray-400">Send project details or say hi — we usually reply within 48 hours.</p>
+                </div>
+                <form onsubmit="handleContactSubmit(event)"
+                    class="grid gap-6 bg-dark-card p-8 rounded-2xl border border-white/5 shadow-2xl relative overflow-hidden">
+                    <div
+                        class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-neon-blue via-neon-pink to-neon-purple">
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-gray-400 uppercase tracking-wider">Name</label>
+                            <input id="contact-name"
+                                class="w-full px-4 py-3 rounded-lg bg-black/50 border border-white/10 focus:border-neon-blue focus:ring-1 focus:ring-neon-blue outline-none transition-all text-white"
+                                placeholder="Your name" required />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-gray-400 uppercase tracking-wider">Subject</label>
+                            <input id="contact-subject"
+                                class="w-full px-4 py-3 rounded-lg bg-black/50 border border-white/10 focus:border-neon-blue focus:ring-1 focus:ring-neon-blue outline-none transition-all text-white"
+                                placeholder="Subject" />
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-gray-400 uppercase tracking-wider">Message</label>
+                        <textarea id="contact-message"
+                            class="w-full px-4 py-3 rounded-lg bg-black/50 border border-white/10 focus:border-neon-blue focus:ring-1 focus:ring-neon-blue outline-none transition-all text-white min-h-[160px]"
+                            placeholder="Project details, timeline, budget..." required></textarea>
+                    </div>
+                    <div class="flex flex-col md:flex-row gap-6 items-center justify-between pt-4">
+                        <button type="submit"
+                            class="w-full md:w-auto px-8 py-3 rounded-lg bg-gradient-to-r from-neon-blue to-neon-pink text-black font-bold hover:shadow-neon-blue/50 transition-all transform hover:-translate-y-1">
+                            SEND MESSAGE
+                        </button>
+                        <span class="text-sm text-gray-500">Or email directly: <a
+                                class="text-neon-blue hover:text-white transition-colors"
+                                href="mailto:Voltixart@gmail.com">Voltixart@gmail.com</a></span>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3D ART SECTION -->
+        <section id="3d-art" class="page-section hidden-section">
+            <div class="py-12">
+                <h2 class="text-4xl font-display font-bold mb-4 text-white">3D <span
+                        class="text-neon-purple">DIMENSION</span></h2>
+                <p class="text-gray-400 mb-8 max-w-2xl">Explore our collection of high-fidelity 3D character renders and
+                    environments.</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="3d-grid">
+                    <!-- 3D items injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 2D ART SECTION -->
+        <section id="2d-art" class="page-section hidden-section">
+            <div class="py-12">
+                <h2 class="text-4xl font-display font-bold mb-4 text-white">2D <span
+                        class="text-neon-pink">ARTISTRY</span></h2>
+                <p class="text-gray-400 mb-8 max-w-2xl">Showcasing illustrations, concept art, posters and more.</p>
+                <div class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4" id="2d-grid">
+                    <!-- 2D items injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ANIMATED SECTION -->
+        <section id="animated" class="page-section hidden-section">
+            <div class="mt-6">
+                <h2 class="text-3xl font-bold">Animated Gallery</h2>
+                <p class="text-gray-400 mt-2">Showcasing animated banners, logos, emotes, overlays, intros, outros and
+                    3D assets.</p>
+                <div class="mt-6 space-y-12" id="animated-sections">
+                    <!-- Animated sections injected by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 border-t border-white/5 bg-black/50 backdrop-blur-lg pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
+                <div class="text-center md:text-left">
+                    <h2 class="text-3xl font-display font-bold text-white mb-2">VOLTIX</h2>
+                    <p class="text-gray-400 text-sm max-w-xs">Forging the future of digital art through innovation and
+                        design.</p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-neon-blue hover:text-black hover:shadow-neon-blue transition-all duration-300"><span
+                            class="capitalize text-xs font-bold">T</span></a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-neon-blue hover:text-black hover:shadow-neon-blue transition-all duration-300"><span
+                            class="capitalize text-xs font-bold">F</span></a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-neon-blue hover:text-black hover:shadow-neon-blue transition-all duration-300"><span
+                            class="capitalize text-xs font-bold">I</span></a>
+                </div>
+            </div>
+            <div
+                class="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-white/5 text-sm text-gray-500">
+                <div>© 2025 Voltix Art. All rights reserved.</div>
+                <div class="flex gap-6">
+                    <button onclick="navigateTo('portfolio')"
+                        class="hover:text-neon-blue transition-colors">Portfolio</button>
+                    <button onclick="navigateTo('about')" class="hover:text-neon-blue transition-colors">About</button>
+                    <a href="mailto:Voltixart@gmail.com" class="hover:text-neon-blue transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 z-50 flex items-center justify-center p-6 backdrop-blur-xl bg-black/80 hidden">
+        <div class="absolute inset-0" onclick="closeModal()"></div>
+        <div
+            class="relative z-10 max-w-5xl w-full p-1 rounded-2xl bg-gradient-to-br from-white/10 to-transparent shadow-2xl">
+            <div class="bg-black rounded-xl overflow-hidden relative">
+                <button onclick="closeModal()"
+                    class="absolute right-4 top-4 z-20 w-10 h-10 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-white hover:bg-neon-pink hover:text-black transition-all duration-300">✕</button>
+                <div class="p-8" id="modal-content">
+                    <!-- Modal content injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const CONTACT_EMAIL = "Voltixart@gmail.com";
+        const CATEGORIES = ["Sub_badges", "Sketches", "Banners", "Overlay", "Emotes", "Logo"];
+
+        // Sample Portfolio Data (Subset for static demo)
+        const portfolioItems = [
+            { id: 1, title: "Discord Emotes", desc: "Customize Emotes with Animation options.", img: "src/assets/emotes/emotes_01.jpeg", tags: ["Emotes"], category: "Emotes" },
+            { id: 4, title: "Banners", desc: "Customize Banners For Discord.", img: "src/assets/banners/banner_15.jpeg", tags: ["Banners"], category: "Banners" },
+            { id: 9, title: "Overlay", desc: "A Complete Overlay For Twitch.", img: "src/assets/overlay/overlay_1.jpeg", tags: ["Overlay"], category: "Overlay" },
+            { id: 12, title: "Logo", desc: "Custom Logo With Modern Design", img: "src/assets/logo/logo_031.jpeg", tags: ["Logo"], category: "Logo" },
+            { id: 17, title: "Sub-Badges", desc: "Multiple badges.", img: "src/assets/sub_badges/sub_badges_1.jpeg", tags: ["Sub-badges"], category: "Sub_badges" },
+            { id: 19, title: "Portrait — Sketches", desc: "A stylized Sketch.", img: "src/assets/sketches/sketches_13.jpeg", tags: ["portrait"], category: "Sketches" },
+        ];
+
+        const pricingPlans = [
+            { name: 'Starter', price: '$150–$200', duration: 'one-time', features: ['1x Logo', '1x Banner', '1x Overlay', '4-5 revisions'], highlight: false },
+            { name: 'Pro', price: '$350–$400', duration: 'one-time', features: ['1x Logo', '1x Banner', '1x Overlay', '6x Emotes', '6x Sub-Badges', '4-5 revisions'], highlight: true },
+            { name: 'Ultimate', price: '$1150–$1200', duration: 'one-time', features: ['Full Branding Suite', 'Animated Everything', 'Intro & Outro', '12x Emotes & Badges', 'Priority Support'], highlight: true },
+        ];
+
+        // --- NAVIGATION ---
+        const routes = ['home', 'portfolio', 'about', 'pricing', 'animated', 'contact', '3d-art', '2d-art'];
+        let currentRoute = 'home';
+        let currentFilter = null;
+
+        function navigateTo(route) {
+            currentRoute = route;
+
+            // Update UI
+            document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden-section'));
+            const activeSection = document.getElementById(route);
+            if (activeSection) activeSection.classList.remove('hidden-section');
+
+            // Update Nav Active State
+            updateNavState();
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Special handling
+            if (route === 'portfolio') renderPortfolio();
+        }
+
+        function updateNavState() {
+            const navContainer = document.getElementById('desktop-nav');
+            navContainer.innerHTML = '';
+
+            const links = [
+                { id: 'home', label: 'Home' },
+                { id: 'portfolio', label: 'Portfolio' },
+                { id: 'about', label: 'About' },
+                { id: '3d-art', label: '3D Art' },
+                { id: '2d-art', label: '2D Art' },
+                { id: 'animated', label: 'Animated' },
+                { id: 'contact', label: 'Contact' },
+                { id: 'pricing', label: 'Pricing' },
+            ];
+
+            links.forEach(link => {
+                const isActive = currentRoute === link.id;
+                const btn = document.createElement('button');
+                btn.onclick = () => navigateTo(link.id);
+                btn.className = `relative px-3 py-1 font-medium transition-all duration-300 ${isActive ? "text-white" : "text-gray-400 hover:text-white"}`;
+                btn.innerHTML = `
+                    <span class="relative z-10">${link.label}</span>
+                    ${isActive ? '<span class="absolute inset-x-0 -bottom-1 h-px bg-gradient-to-r from-transparent via-neon-blue to-transparent shadow-[0_0_10px_#00f3ff]"></span>' : ''}
+                `;
+                navContainer.appendChild(btn);
+            });
+
+            // Mobile Menu
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.innerHTML = '';
+            links.forEach(link => {
+                const btn = document.createElement('button');
+                btn.onclick = () => { navigateTo(link.id); toggleMobileMenu(); };
+                btn.className = "text-left text-gray-300 hover:text-white py-1";
+                btn.innerText = link.label;
+                mobileMenu.appendChild(btn);
+            });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- HOME ---
+        function renderHome() {
+            const quickAccess = document.getElementById('quick-access-categories');
+            quickAccess.innerHTML = '';
+            CATEGORIES.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = "px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 hover:bg-neon-blue/20 hover:border-neon-blue/50 hover:text-neon-blue transition-all duration-300";
+                btn.innerText = cat;
+                btn.onclick = () => { currentFilter = cat; navigateTo('portfolio'); };
+                quickAccess.appendChild(btn);
+            });
+
+            // Hero Slider
+            const sliderContainer = document.getElementById('hero-slider');
+            // Use placeholder images for static version since we can't glob
+            const heroImages = portfolioItems.slice(0, 3).map(i => i.img);
+
+            let sliderHtml = '';
+            heroImages.forEach((src, i) => {
+                sliderHtml += `<img src="${src}" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === 0 ? 'opacity-100' : 'opacity-0'}" data-index="${i}">`;
+            });
+            sliderHtml += `<div class="absolute inset-0 bg-[url('/grid.png')] opacity-20 pointer-events-none mix-blend-overlay"></div>`;
+            sliderContainer.innerHTML = sliderHtml;
+
+            // Simple auto-play
+            let currentSlide = 0;
+            setInterval(() => {
+                const slides = sliderContainer.querySelectorAll('img');
+                slides[currentSlide].classList.remove('opacity-100');
+                slides[currentSlide].classList.add('opacity-0');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.remove('opacity-0');
+                slides[currentSlide].classList.add('opacity-100');
+            }, 4000);
+        }
+
+        // --- PORTFOLIO ---
+        function renderPortfolio() {
+            const filterContainer = document.getElementById('portfolio-filters');
+            filterContainer.innerHTML = '';
+
+            CATEGORIES.forEach(cat => {
+                const isActive = currentFilter === cat;
+                const btn = document.createElement('button');
+                btn.onclick = () => { currentFilter = isActive ? null : cat; renderPortfolio(); };
+                btn.className = `px-4 py-2 rounded-none border skew-x-[-10deg] text-sm font-bold transition-all duration-300 ${isActive
+                    ? 'bg-neon-blue border-neon-blue text-black shadow-neon-blue'
+                    : 'bg-black/50 border-white/10 text-gray-400 hover:border-neon-blue/50 hover:text-neon-blue'}`;
+                btn.innerHTML = `<span class="skew-x-[10deg] inline-block">${cat}</span>`;
+                filterContainer.appendChild(btn);
+            });
+
+            const grid = document.getElementById('portfolio-grid');
+            grid.innerHTML = '';
+
+            const items = currentFilter ? portfolioItems.filter(i => i.category === currentFilter) : portfolioItems;
+
+            items.forEach(it => {
+                const article = document.createElement('article');
+                article.className = "group relative bg-dark-card border border-white/5 rounded-xl overflow-hidden hover:border-neon-blue/50 transition-all duration-500 hover:shadow-neon-blue/20 cursor-pointer";
+                article.onclick = () => openModal(it);
+                article.innerHTML = `
+                    <figure class="relative h-64 w-full overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity"></div>
+                        <img src="${it.img}" alt="${it.title}" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700" />
+                        <div class="absolute top-3 right-3 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <span class="w-8 h-8 flex items-center justify-center bg-neon-blue text-black rounded-full">↗</span>
+                        </div>
+                        <figcaption class="absolute left-0 bottom-0 right-0 p-5 z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon-blue transition-colors">${it.title}</h3>
+                            <p class="text-sm text-gray-400 mt-1">${it.category}</p>
+                        </figcaption>
+                    </figure>
+                `;
+                grid.appendChild(article);
+            });
+        }
+
+        // --- PRICING ---
+        function renderPricing() {
+            const grid = document.getElementById('pricing-grid');
+            grid.innerHTML = '';
+            pricingPlans.forEach(p => {
+                const div = document.createElement('div');
+                div.className = `relative p-8 rounded-2xl border ${p.highlight ? 'bg-white/5 border-neon-pink/50 shadow-neon-pink' : 'bg-black/40 border-white/10'} hover:border-neon-blue/50 transition-all duration-300 group`;
+                div.innerHTML = `
+                    ${p.highlight ? '<div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-neon-pink text-black text-xs font-bold uppercase tracking-widest rounded-full shadow-lg">Recommended</div>' : ''}
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-display font-bold text-white group-hover:text-neon-blue transition-colors">${p.name}</h3>
+                        <div class="mt-2 flex items-baseline gap-1">
+                            <span class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">${p.price}</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">${p.duration}</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        ${p.features.map(f => `<li class="flex items-start gap-3 text-gray-300 text-sm"><span class="text-neon-blue mt-0.5">❖</span><span>${f}</span></li>`).join('')}
+                    </ul>
+                    <button onclick="navigateTo('contact'); document.getElementById('contact-subject').value = 'Pricing: ${p.name} Plan'" class="w-full py-3 rounded-lg font-bold tracking-wide transition-all duration-300 ${p.highlight ? 'bg-neon-pink text-black hover:bg-white hover:shadow-neon-pink' : 'bg-white/10 text-white hover:bg-neon-blue hover:text-black'}">ORDER NOW</button>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        // --- GALLERIES (Static Placeholders) ---
+        function renderGalleries() {
+            // 3D
+            const grid3d = document.getElementById('3d-grid');
+            // Mock 4 items
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.createElement('button');
+                btn.className = "group relative overflow-hidden rounded-xl bg-dark-card border border-white/5 hover:border-neon-purple/50 transition-all duration-300";
+                btn.innerHTML = `
+                    <div class="absolute inset-0 bg-neon-purple/20 opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+                    <img src="/3d/3D_Chrachters_0${i}.jpeg" onerror="this.src='src/assets/logo/logo_031.jpeg'" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500" />
+                    <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                        <span class="text-xs font-mono text-neon-purple">RENDER_0${i}</span>
+                    </div>
+                `;
+                grid3d.appendChild(btn);
+            }
+
+            // 2D
+            const grid2d = document.getElementById('2d-grid');
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.createElement('button');
+                btn.className = "w-full break-inside-avoid overflow-hidden rounded-xl bg-dark-card border border-white/5 relative transform transition hover:scale-[1.02] hover:shadow-neon-pink/20 hover:border-neon-pink/50 group";
+                btn.innerHTML = `
+                    <div class="relative">
+                        <img src="src/assets/sketches/sketches_0${i}.jpeg" onerror="this.src='src/assets/logo/logo_031.jpeg'" class="w-full h-auto object-cover block" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <span class="text-xs font-mono text-neon-pink">ILLUSTRATION_0${i}</span>
+                        </div>
+                    </div>
+                `;
+                grid2d.appendChild(btn);
+            }
+
+            // Animated
+            const animatedContainer = document.getElementById('animated-sections');
+            const sections = [
+                { label: 'Animated Banners', items: portfolioItems.filter(i => i.category === 'Banners').slice(0, 2) },
+                { label: 'Animated Logos', items: portfolioItems.filter(i => i.category === 'Logo').slice(0, 2) }
+            ];
+            sections.forEach(s => {
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <h3 class="text-2xl font-semibold mb-3">${s.label}</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                        ${s.items.map(it => `
+                            <div class="rounded-xl overflow-hidden bg-[#0b0b0b] border border-[#111] p-1">
+                                <button onclick='openModal(${JSON.stringify(it)})' class="block w-full">
+                                    <img src="${it.img}" class="w-full h-40 object-cover" />
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                animatedContainer.appendChild(div);
+            });
+        }
+
+        // --- MODAL ---
+        function openModal(item) {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            content.innerHTML = `
+                <img src="${item.img}" class="w-auto max-h-[70vh] mx-auto rounded-lg shadow-2xl object-contain" />
+                <h3 class="text-2xl font-bold mt-4 text-white">${item.title || 'Untitled'}</h3>
+                <p class="mt-2 text-gray-300">${item.desc || ''}</p>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        // --- CONTACT ---
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const subject = document.getElementById('contact-subject').value;
+            const message = document.getElementById('contact-message').value;
+
+            const body = encodeURIComponent(`Name: ${name}\n\n${message}`);
+            const sub = encodeURIComponent(subject || "Inquiry from Voltix Art site");
+            window.location.href = `mailto:${CONTACT_EMAIL}?subject=${sub}&body=${body}`;
+
+            alert("Message ready! Opening your email client...");
+        }
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHome();
+            renderPricing();
+            renderGalleries();
+            navigateTo('home');
+        });
+
+    </script>
+</body>
+
+</html>
